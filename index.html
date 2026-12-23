@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="author" content="Lucas da Conceição">
+<meta name="description" content="ForgeRush: corra, desvie e colete em um corredor 3D neon. Jogo web da CSForge.">
+<meta name="theme-color" content="#090514">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ForgeRush · Corredor 3D neon</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Jogo ForgeRush"></canvas>
+
+<div id="hud" hidden>
+  <div class="hud-l"><small>PONTOS</small><b id="hScore">0</b><span id="hCombo" class="mult" hidden>x2</span></div>
+  <div class="hud-c" id="hPow"></div>
+  <div class="hud-r">
+    <div class="coin"><i></i><b id="hCoins">0</b></div>
+    <button id="bPause" aria-label="Pausar">❚❚</button>
+    <button id="bMute" aria-label="Som">🔊</button>
+  </div>
+  <div class="speed"><i id="hSpeed"></i></div>
+</div>
+
+<section id="menu" class="screen">
+  <div class="panel">
+    <img class="logo" src="logo-full.png" alt="ForgeRush" width="900">
+    <span class="tag">Jogo 3D · CSForge</span>
+    <h1 class="sr">ForgeRush</h1>
+    <p class="sub">Corra. Desvie. Colete. Quanto mais longe, mais rápido.</p>
+    <button class="play" id="bPlay">JOGAR</button>
+    <div class="row2"><button class="ghost" id="bRank">🏆 Ranking</button><button class="ghost" id="bHow">🎮 Como jogar</button></div>
+    <div class="best">Seu recorde: <b id="mBest">0</b></div>
+  </div>
+  <footer>por CSForge · Lucas da Conceição</footer>
+</section>
+
+<section id="how" class="screen" hidden>
+  <div class="panel">
+    <h2>Como jogar</h2>
+    <div class="keys">
+      <div><kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd><span>Trocar de pista</span></div>
+      <div><kbd>↑</kbd> ou <kbd>Espaço</kbd><span>Pular barreiras baixas</span></div>
+      <div><kbd>↓</kbd> ou <kbd>S</kbd><span>Deslizar sob os portais</span></div>
+      <div><kbd>P</kbd> <kbd>M</kbd><span>Pausar · Som</span></div>
+    </div>
+    <p class="muted">No celular: deslize o dedo para os lados, para cima (pular) e para baixo (deslizar).</p>
+    <ul class="legend">
+      <li><i style="background:#ff3b5c"></i>Bloco vermelho: troque de pista</li>
+      <li><i style="background:#ffd23f"></i>Barreira amarela: pule</li>
+      <li><i style="background:#8b5cf6"></i>Portal roxo: deslize por baixo</li>
+      <li><i style="background:#22d3ee"></i>Escudo · <i style="background:#ff3df2"></i>Ímã · <i style="background:#39ff88"></i>Pontos x2</li>
+    </ul>
+    <button class="play sm" data-close>ENTENDI</button>
+  </div>
+</section>
+
+<section id="rank" class="screen" hidden>
+  <div class="panel">
+    <h2>🏆 Ranking</h2>
+    <ol id="rankList" class="rank"></ol>
+    <p class="muted" style="font-size:.78rem">Ranking salvo neste aparelho.</p>
+    <button class="play sm" data-close>VOLTAR</button>
+  </div>
+</section>
+
+<section id="pausa" class="screen" hidden>
+  <div class="panel">
+    <h2>Pausado</h2>
+    <button class="play" id="bResume">CONTINUAR</button>
+    <div class="row2"><button class="ghost" id="bRestart">↺ Reiniciar</button><button class="ghost" id="bMenu">Menu</button></div>
+  </div>
+</section>
+
+<section id="over" class="screen" hidden>
+  <div class="panel">
+    <span class="tag" id="oNew" hidden>🏆 Novo recorde!</span>
+    <h2>Fim de jogo</h2>
+    <div class="big" id="oScore">0</div>
+    <div class="stats"><div><b id="oDist">0</b><small>metros</small></div><div><b id="oCoins">0</b><small>moedas</small></div><div><b id="oBest">0</b><small>recorde</small></div></div>
+    <form id="nameForm" autocomplete="off"><input id="nameIn" maxlength="12" placeholder="Seu nome no ranking" aria-label="Seu nome"><button class="ghost" type="submit" id="bSave">Salvar</button></form>
+    <button class="play" id="bAgain">JOGAR DE NOVO</button>
+    <div class="row2"><button class="ghost" id="bRank2">🏆 Ranking</button><button class="ghost" id="bMenu2">Menu</button></div>
+  </div>
+</section>
+
+<div id="toast" aria-live="polite"></div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
